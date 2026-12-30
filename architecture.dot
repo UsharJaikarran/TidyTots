@@ -1,0 +1,24 @@
+digraph TidyTots {
+ graph [rankdir=TB,bgcolor="#fff9f0",pad=0.35,nodesep=0.5,ranksep=0.65,fontname="DejaVu Sans",labelloc=t,label="Tidy Tots | Application architecture",fontsize=24,fontcolor="#573d40"];
+ node [shape=box,style="rounded,filled",color="#c9b4b3",fillcolor="#ffffff",fontcolor="#573d40",fontname="DejaVu Sans",fontsize=12,margin="0.22,0.16"];
+ edge [color="#8e7683",fontname="DejaVu Sans",fontsize=10,fontcolor="#6d5257",arrowsize=0.7];
+ menu [label="Welcome / Adventure Menu\nindex.tsx",fillcolor="#f7dbe8"];
+ router [label="Expo Router\nScreen navigation",fillcolor="#e9e1f7"];
+ toy [label="Level 1\nToy Box Time",fillcolor="#f7e3cc"];
+ book [label="Level 2\nBookshelf Buddies",fillcolor="#e6edd9"];
+ logic [label="Activity logic (within each level)\nDrag gestures • Target validation\nPlacement state • Reward trigger",fillcolor="#eef0f8"];
+ tilly [label="Tilly + voice hooks\nAnimation and audio feedback",fillcolor="#f7dbe8"];
+ progress [label="gameProgress.ts\nSave • Load • Unlock",fillcolor="#e6edd9"];
+ local [label="AsyncStorage\nOn-device progress",fillcolor="#d7e7db"];
+ sizing [label="Responsive layout helper\nDimension-based UI scaling",fillcolor="#fff0d8"];
+ menu -> router; router -> toy; router -> book;
+ toy -> logic; book -> logic;
+ logic -> tilly [label="feedback"]; logic -> progress [label="completion"];
+ menu -> progress [label="refresh on focus",constraint=false];
+ book -> progress [label="access check",constraint=false];
+ progress -> local [label="read / write",dir=both];
+ sizing -> menu [style=dashed,constraint=false]; sizing -> logic [style=dashed,constraint=false];
+ {rank=same; toy;book;}
+ {rank=same;logic;sizing;}
+ {rank=same;tilly;progress;}
+}
