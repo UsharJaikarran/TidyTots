@@ -4,7 +4,7 @@
 
 Tidy Tots is a child-friendly educational game that turns tidying into interactive adventures. Players help Tilly, an animated teddy bear, sort toys and organize books with matching visual cues, audio guidance, and positive reinforcement.
 
-![Tidy Tots app showcase](app-showcase.png)
+![Tidy Tots app showcase](images/app-showcase.png)
 
 ## Project highlights
 
@@ -29,7 +29,7 @@ The app has been reported working by its developer. This repository is a curated
 
 ## How it works
 
-![Tidy Tots architecture](architecture.png)
+![Tidy Tots architecture](docs/architecture.png)
 
 The welcome/menu screen routes to interactive levels. Activities evaluate touch input and drive Tilly's animation and voice feedback. Completion saves local progress; the menu reloads the saved state and unlocks the next level.
 
@@ -47,7 +47,7 @@ Only representative source code is included. Excerpts depend on the private proj
 
 | Adventure selection | Level completion |
 | --- | --- |
-| ![Adventure selection](adventure-selection.png) | ![Level completion](level-completion.png) |
+| ![Adventure selection](images/adventure-selection.png) | ![Level completion](images/level-completion.png) |
 
 The gallery contains device mockups made from actual screenshots supplied by the developer, not invented user interfaces.
 
